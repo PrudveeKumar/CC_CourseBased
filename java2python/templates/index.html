@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Java → Python Translator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <main class="app-shell">
+        <header class="hero">
+            <h1>Java → Python Translator</h1>
+            <p>Paste Java code on the left — press <kbd>Ctrl+Enter</kbd> or click Translate.</p>
+        </header>
+
+        <!-- Controls -->
+        <section class="controls">
+            <button id="sampleBtn"    class="btn btn-secondary">Load Sample</button>
+            <button id="translateBtn" class="btn btn-primary">▶ Translate</button>
+            <button id="clearBtn"     class="btn btn-secondary">Clear</button>
+            <button id="copyBtn"      class="btn btn-secondary">Copy Python</button>
+            <button id="downloadBtn"  class="btn btn-secondary">⬇ Download .py</button>
+        </section>
+
+        <!-- Error banner (hidden by default) -->
+        <div id="errorBanner" class="error-banner hidden">
+            <span id="errorPhase" class="error-phase-badge">ERROR</span>
+            <span id="errorLocation" class="error-location"></span>
+            <span id="errorMessage" class="error-message"></span>
+        </div>
+
+        <!-- Stats bar (hidden until first translation) -->
+        <div id="statsBar" class="stats-bar hidden">
+            <span class="stat-item"><strong id="statTokens">—</strong> tokens</span>
+            <span class="stat-sep">·</span>
+            <span class="stat-item"><strong id="statLinesIn">—</strong> lines in</span>
+            <span class="stat-sep">→</span>
+            <span class="stat-item"><strong id="statLinesOut">—</strong> lines out</span>
+            <span class="stat-sep">·</span>
+            <span class="stat-item"><strong id="statWarnings">0</strong> warnings</span>
+        </div>
+
+        <!-- Monaco editors -->
+        <section class="editor-grid">
+            <article class="editor-card">
+                <div class="editor-title">
+                    <span>Java Input</span>
+                    <span class="editor-hint">Ctrl+Enter to translate</span>
+                </div>
+                <div id="javaEditor" class="monaco-container"></div>
+            </article>
+
+            <article class="editor-card">
+                <div class="editor-title">
+                    <span>Python Output</span>
+                    <span id="outputStatus" class="editor-hint"></span>
+                </div>
+                <div id="pythonEditor" class="monaco-container"></div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Monaco from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
